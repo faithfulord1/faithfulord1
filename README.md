@@ -6,12 +6,26 @@ I build governed AI systems that investigate problems, support decisions, preser
 
 > **AI investigates. Humans decide. Evidence proves what happened.**
 
-## Start Here
+## Start here
 
-**Palm92 AI Governance Check**  
-A practical 10-question diagnostic covering purpose, evidence provenance, agent identity, permissions, human approval, audit trails, uncertainty, privacy/security, escalation and accountability.
+- [Connect with Faith Wright on LinkedIn](https://www.linkedin.com/in/faith-wright-08a150264/)
+- [Responsible AI workshop: public sample](workshop-sample.md). Proposed £95 pilot for one small team; availability and scope confirmed separately. Send **WORKSHOP** on LinkedIn to enquire.
+- [AI Governance Check and portfolio source](index.html) (10-question local educational diagnostic).
+- [Before You Pay video](https://www.linkedin.com/feed/update/urn:li:activity:7540194712448831488/) and [Verified Request MVP](https://github.com/faithfulord1/palm92-verified-request).
+- [ScamShield educational exercise source](scamshield.html) (three fictional cases; open the HTML locally to practise).
 
-The landing-page source is now in this repository as `index.html`. It is designed as the single destination for LinkedIn attention, recruiter interest, collaborators and potential pilot conversations.
+## Recruiter evidence
+
+| Area | Start here | Evidence type |
+| --- | --- | --- |
+| GRC / TPRM | [Vendor Due Diligence Agent](https://github.com/faithfulord1/Vendor-Due--Diligence-Agent) | Vendor risk investigation prototype |
+| Controls and assurance | [GRC Evidence Vault](https://github.com/faithfulord1/palm92-grc-evidence-vault) | Infrastructure-as-code portfolio |
+| AI governance | [Governed Agent MCP](https://github.com/faithfulord1/palm92-governed-agent-mcp) | Human approval and agent governance prototype |
+| AI testing | [AI Test Copilot](https://github.com/faithfulord1/Palm92-ai-test-copilot) | Testing and evidence workflow |
+| Fraud prevention | [Verified Request](https://github.com/faithfulord1/palm92-verified-request) | Validation-stage MVP |
+| Business automation | [Lead Recovery OS](https://github.com/faithfulord1/palm92-lead-recovery-os) | Governed workflow demonstration |
+
+These are portfolio projects and learning demonstrations, not claims of paid clients, production adoption or independently audited compliance.
 
 ## Flagship Projects
 
