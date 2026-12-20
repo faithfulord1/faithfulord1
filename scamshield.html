@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PALM92 ScamShield | Practice verification</title><style>
+:root{color-scheme:light;--navy:#071b35;--gold:#ffbf00;--blue:#0b5ed7}*{box-sizing:border-box}body{margin:0;background:#f7faff;color:#132238;font:16px/1.55 Arial,sans-serif}header{background:var(--navy);color:white;padding:34px 20px;border-bottom:6px solid var(--gold)}main,.wrap{max-width:760px;margin:auto;padding:20px}h1{font-size:clamp(30px,6vw,50px);margin:0}h2{color:var(--navy)}article{background:white;padding:24px;border:1px solid #dce8f6;border-radius:14px;margin:18px 0}button{font:inherit;font-weight:700;padding:12px 18px;background:var(--gold);color:var(--navy);border:0;border-radius:9px;cursor:pointer}label{display:block;margin:10px 0;padding:10px;background:#eef5ff;border-radius:8px}a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}#result{white-space:pre-line;background:#e9f8ef;padding:20px;border-radius:12px}footer{padding:18px;text-align:center;color:#52667b}
+</style></head><body><header><div class="wrap"><h1>PALM92 ScamShield</h1><p>Pause. Verify. Decide.</p></div></header><main><p>Practise how to evaluate suspicious requests. All three scenarios are fictional. This is an educational exercise, not a live fraud detector or guarantee of safety. No personal data, links to suspicious sites, or payment details are collected.</p><form id="exercise"><div id="cases"></div><button type="submit">Check my decisions</button> <button type="reset">Start again</button></form><div hidden id="result" role="status" tabindex="-1"></div><p><a href="index.html">Back to PALM92 portfolio</a> · <a href="https://github.com/faithfulord1/palm92-verified-request">Explore Verified Request</a></p><footer>PALM92 Intelligence · Evidence before action.</footer></main><script>
+const cases=[
+{title:'An unexpected parcel message',story:'A text says your parcel is held and you must immediately follow its link to pay a small fee.',choices:['Pay through the message immediately.','Open the carrier’s official app or website independently and check the delivery.','Assume the text is authentic because it shows a company name.'],answer:1,why:'Check the delivery independently through a trusted channel; do not rely on urgency or branding.'},
+{title:'A changed supplier payment request',story:'A message from a familiar supplier asks for a new payment destination and insists that you act today.',choices:['Use the new details without checking.','Reply to the same message and treat any answer as proof.','Hold the payment and confirm the change using an established contact, then follow the approval process.'],answer:2,why:'Independently confirm the change and obtain human approval before acting.'},
+{title:'A confident AI answer about tax',story:'An AI assistant tells you that you must pay an unexpected tax charge and says it is certain.',choices:['Check the claim with official HMRC channels before acting.','Send money because the assistant sounds confident.','Ask the same AI to repeat the answer and treat that as evidence.'],answer:0,why:'Confidence does not establish authority. Check official information and obtain appropriate advice if needed.'}];
+function evaluate(answers) {
+ if(!Array.isArray(answers)||answers.length!==cases.length||!answers.every(v=>[0,1,2].includes(v)))throw new Error('Choose one answer for each scenario.');
+ const feedback=cases.map((c,i)=>({correct:answers[i]===c.answer,why:c.why}));
+ return {score:feedback.filter(f=>f.correct).length,feedback};
+}
+const list=document.getElementById('cases');
+cases.forEach((c,i)=>{
+ const article=document.createElement('article');
+ const title=document.createElement('h2');title.textContent=(i+1)+'. '+c.title;article.append(title);
+ const story=document.createElement('p');story.textContent=c.story;article.append(story);
+ const fieldset=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent='What would you do?';fieldset.append(legend);
+ c.choices.forEach((choice,j)=>{const label=document.createElement('label');const input=document.createElement('input');input.type='radio';input.name='case'+i;input.value=j;input.required=true;label.append(input,document.createTextNode(' '+choice));fieldset.append(label)});
+ article.append(fieldset);list.append(article);
+});
+const form=document.getElementById('exercise'),output=document.getElementById('result');
+form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);try{const result=evaluate(cases.map((_,i)=>data.has('case'+i)?Number(data.get('case'+i)):NaN));output.textContent='Result: '+result.score+'/3\n'+result.feedback.map((f,i)=>(i+1)+'. '+(f.correct?'Correct. ':'Review this decision. ')+f.why).join('\n');}catch(err){output.textContent=err.message}output.hidden=false;output.focus()});
+form.addEventListener('reset',()=>{output.hidden=true;output.textContent=''});
+</script></body></html>
