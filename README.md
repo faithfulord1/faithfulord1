@@ -62,6 +62,10 @@ Infrastructure-as-code evidence and assurance project demonstrating control impl
 - Audit trails, provenance and verification
 - Practical AI systems for real operational problems
 
+## Creative technology
+
+[PALM92 AI Edit Studio](./palm92-edit-studio/) · Watch an original prayer animation and explore how I adapt testimony videos for phone screens.
+
 ## Design Principle
 
 Palm92 projects are designed around a simple governance boundary:
